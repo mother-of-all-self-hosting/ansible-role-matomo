@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -55,6 +55,10 @@ So the scenario walks that wizard in its own step, and then checks things the wi
 
 - `side_effect.yml` completes the installation non-interactively — it points Matomo at the database address the role configured (read back out of the running container), lets it create its schema, and creates a superuser and a first site. Each step is asserted on the redirect it answers with, so a rejected form fails here instead of leaving a half-installed Matomo behind.
 - `verify.yml` then mints an API token from the superuser credentials the wizard was given, asks the Reporting API for the version and compares it against the tag pinned in `defaults/main.yml`, tracks a pageview through the tracking endpoint, reads that same pageview back out of the Reporting API (both raw and archived), and finally reads the visit, the page title and the site out of the MariaDB database this scenario wired up.
+
+### `default-stale-container`
+
+Tests that Matomo is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
