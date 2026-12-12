@@ -43,6 +43,13 @@
     - { "name": "matomo_database_password", when: true }
     - { "name": "matomo_database_socket_path_host", when: "{{ matomo_database_socket_enabled }}" }
 
+- name: Fail if Matomo architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ matomo_architecture }}`) which is not currently supported.
+      This Matomo role also does not support self-building yet, so it's not possible to make use of it.
+  when: "matomo_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le', 'riscv64', 's390x']"
+
 - name: Run if Traefik is enabled
   when: matomo_container_labels_traefik_enabled | bool
   block:

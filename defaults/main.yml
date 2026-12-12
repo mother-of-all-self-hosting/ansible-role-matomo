@@ -21,6 +21,8 @@ matomo_data_path: "{{ matomo_base_path }}/data"
 # renovate: datasource=docker depName=matomo versioning=semver
 matomo_version: 6.0.0
 
+matomo_architecture: amd64
+
 matomo_uid: ""
 matomo_gid: ""
 
