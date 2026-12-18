@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 ---
-- name: Ensure Matomo paths exist
+- name: Ensure Matomo path exists
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
@@ -12,6 +12,15 @@
     group: "{{ matomo_gid }}"
   with_items:
     - "{{ matomo_base_path }}"
+
+- name: Ensure Matomo config and data paths exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+    owner: "{{ matomo_uid }}"
+    group: "{{ matomo_gid }}"
+  with_items:
     - "{{ matomo_config_path }}"
     - "{{ matomo_data_path }}"
 
