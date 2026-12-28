@@ -65,8 +65,8 @@
       with_items:
         - { "name": "matomo_container_labels_traefik_hostname", when: true }
         - { "name": "matomo_container_labels_traefik_path_prefix", when: true }
-        - { "name": "matomo_container_labels_traefik_middleware_compression_name", when: "{{ matomo_container_labels_traefik_middleware_compression_enabled }}" }
         - { "name": "matomo_container_labels_traefik_middleware_basic_auth_users", when: "{{ matomo_container_labels_traefik_middleware_basic_auth_enabled }}" }
+        - { "name": "matomo_container_labels_traefik_middleware_compression_name", when: "{{ matomo_container_labels_traefik_middleware_compression_enabled }}" }
 
     # We ensure it doesn't end with a slash, because we handle both (slash and no-slash).
     # Knowing that `matomo_container_labels_traefik_path_prefix` does not end with a slash
